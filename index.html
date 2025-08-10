@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- =============================
+       SAFE HAVEN FUND — One‑File Site
+       Built for hedge funds / family offices
+       ============================= -->
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Safe Haven Fund — Algorithmic Trading. Human‑Defined Trust.</title>
+  <meta name="description" content="Safe Haven Fund (SHF): quant strategies powered by smart data, delivering consistent risk‑adjusted returns. Non‑custodial SMA execution. Licensed prime broker connectivity. Seasoned quant team." />
+  <meta name="theme-color" content="#0b0f1a" />
+
+  <!-- Canonical (update to your production URL) -->
+  <link rel="canonical" href="https://example.com/" />
+
+  <!-- Favicon (replace with real files) -->
+  <link rel="icon" href="/favicon.ico" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+  <!-- Open Graph / Twitter -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Safe Haven Fund — Algorithmic Trading. Human‑Defined Trust." />
+  <meta property="og:description" content="Quant strategies powered by smart data, delivering consistent risk‑adjusted returns." />
+  <meta property="og:image" content="https://example.com/og-image.jpg" />
+  <meta property="og:url" content="https://example.com/" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- Structured Data (Organization + FinancialService) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Safe Haven Fund",
+    "alternateName": "SHF",
+    "url": "https://example.com/",
+    "logo": "https://example.com/logo.png",
+    "description": "Quant strategies powered by smart data, delivering consistent risk-adjusted returns.",
+    "sameAs": [
+      "https://www.linkedin.com/company/",
+      "https://es.linkedin.com/in/peter-bocharov-63376089"
+    ],
+    "contactPoint": {
+      "@type": "ContactPoint",
+      "contactType": "Investor Relations",
+      "email": "ir@example.com",
+      "areaServed": "Global"
+    }
+  }
+  </script>
+
+  <!-- Fonts & Base Styles -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* =====================
+       Design Tokens
+       ===================== */
+    :root {
+      --bg: #0b0f1a;          /* Deep navy */
+      --card: #0f1524;
+      --fg: #e8ecf4;          /* Off‑white */
+      --muted: #9aa6bf;       /* Muted slate */
+      --line: #1f2740;        /* Divider */
+      --accent: #d4af37;      /* Gold */
+      --accent-2: #8f7a2a;    /* Darker gold */
+      --success: #48c78e;
+      --danger: #ff6b6b;
+      --shadow: 0 10px 40px rgba(0,0,0,.35);
+      --radius: 14px;
+      --radius-lg: 20px;
+      --trans: .3s ease;
+      --maxw: 1220px;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, 'Helvetica Neue', Arial, 'Noto Sans', 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol';
+      color: var(--fg);
+      background: radial-gradient(1200px 600px at 70% -10%, #15203a 0%, #0b0f1a 55%), #0b0f1a;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    img { max-width: 100%; display: block; }
+    .container { width: 100%; max-width: var(--maxw); margin: 0 auto; padding: 0 20px; }
+    .grid { display: grid; gap: 24px; }
+
+    /* =====================
+       Header / Nav
+       ===================== */
+    .nav {
+      position: sticky; top: 0; z-index: 9999;
+      backdrop-filter: saturate(160%) blur(10px);
+      background: rgba(11, 15, 26, .7);
+      border-bottom: 1px solid var(--line);
+      transition: box-shadow var(--trans), background var(--trans);
+    }
+    .nav.scrolled { box-shadow: var(--shadow); background: rgba(11, 15, 26, .9); }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 72px; }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand img { width: 44px; height: 44px; border-radius: 50%; background: #0e1426; border: 1px solid var(--line); }
+    .brand .name { font-weight: 700; letter-spacing: .4px; }
+    .nav-links { display: flex; align-items: center; gap: 22px; }
+    .nav-links a { color: var(--fg); opacity: .9; font-weight: 500; }
+    .nav-links a:hover { opacity: 1; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; border-radius: 999px; padding: 12px 18px; border: 1px solid var(--accent); color: #0b0f1a; background: var(--accent); font-weight: 700; transition: transform var(--trans), box-shadow var(--trans), background var(--trans); box-shadow: 0 6px 20px rgba(212, 175, 55, .25); }
+    .btn:hover { transform: translateY(-1px); box-shadow: 0 8px 26px rgba(212, 175, 55, .35); text-decoration: none; }
+    .btn.ghost { background: transparent; color: var(--fg); border-color: var(--line); box-shadow: none; }
+    .btn.ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* =====================
+       Hero
+       ===================== */
+    .hero { position: relative; isolation: isolate; }
+    .hero-media { position: absolute; inset: 0; z-index: -1; overflow: hidden; border-bottom: 1px solid var(--line); }
+    .hero-media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(11,15,26,.55) 0%, rgba(11,15,26,.85) 60%, rgba(11,15,26,1) 100%); }
+    .hero video, .hero .hero-bg { position: absolute; width: 100%; height: 100%; object-fit: cover; filter: saturate(105%) contrast(100%); opacity: .5; }
+
+    .hero-inner { padding: 96px 0 72px; min-height: 72vh; display: grid; place-items: center; text-align: center; }
+    .kicker { text-transform: uppercase; letter-spacing: .18em; color: var(--muted); font-weight: 700; font-size: .8rem; }
+    .hero h1 { font-size: clamp(2rem, 4vw, 3.4rem); margin: 18px 0 10px; line-height: 1.12; }
+    .hero .sub { max-width: 880px; margin: 0 auto 28px; color: #cdd7ee; font-size: clamp(1rem, 2vw, 1.15rem); }
+    .hero-ctas { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+
+    /* =====================
+       Partner Strip
+       ===================== */
+    .partners { padding: 28px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: linear-gradient(0deg, rgba(21, 31, 62, .18), rgba(0,0,0,0)); }
+    .partners-inner { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; align-items: center; }
+    @media (min-width: 640px) { .partners-inner { grid-template-columns: repeat(4, 1fr); } }
+    .partner { display: grid; place-items: center; padding: 14px 10px; background: rgba(255,255,255,.02); border: 1px solid var(--line); border-radius: 12px; min-height: 64px; }
+    .partner img { opacity: .9; filter: grayscale(1) contrast(1.1) brightness(1.05); max-height: 28px; }
+
+    /* =====================
+       Sections
+       ===================== */
+    section { padding: 64px 0; }
+    section .lead { color: #d7e2ff; max-width: 900px; }
+    h2.section-title { font-size: clamp(1.6rem, 2.6vw, 2.2rem); margin: 0 0 16px; letter-spacing: .3px; }
+    .section-sub { color: var(--muted); margin-top: -2px; margin-bottom: 24px; }
+
+    /* What we do */
+    .features { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+    .card { background: linear-gradient(180deg, rgba(255,255,255,.02), rgba(255,255,255,.01)); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; transition: transform var(--trans), box-shadow var(--trans), border-color var(--trans); }
+    .card:hover { transform: translateY(-4px); box-shadow: var(--shadow); border-color: rgba(212,175,55,.35); }
+    .card h3 { margin: 6px 0 8px; font-size: 1.05rem; letter-spacing: .2px; }
+    .meta { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
+    .chip { border: 1px dashed var(--accent-2); color: var(--accent); padding: 6px 10px; border-radius: 999px; font-size: .85rem; background: rgba(212,175,55,.06); }
+
+    /* Trust / Pillars */
+    .pillars { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+    .pillar { padding: 22px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); }
+    .pillar h3 { margin: 0 0 8px; font-size: 1.05rem; }
+    .pillar ul { margin: 10px 0 0; padding: 0 0 0 16px; color: #c9d5f0; }
+
+    /* Pipeline (Specifics) */
+    .pipeline { position: relative; padding: 8px; border: 1px solid var(--line); border-radius: var(--radius-lg); background: linear-gradient(180deg, rgba(13,20,40,.7), rgba(14,20,38,.6)); }
+    .steps { display: grid; grid-template-columns: repeat(1, minmax(0,1fr)); gap: 16px; }
+    @media (min-width: 800px) { .steps { grid-template-columns: repeat(4, 1fr); } }
+    .step { padding: 18px; border-radius: 12px; background: rgba(255,255,255,.02); border: 1px solid var(--line); }
+    .step .n { width: 28px; height: 28px; display: inline-grid; place-items: center; border-radius: 50%; background: var(--accent); color: #0b0f1a; font-weight: 800; margin-bottom: 10px; }
+    .step h4 { margin: 6px 0 8px; font-size: 1rem; }
+    .step p { margin: 0; color: #cdd7ee; }
+
+    /* About */
+    .about { grid-template-columns: 1.2fr .8fr; align-items: start; }
+    @media (max-width: 900px) { .about { grid-template-columns: 1fr; } }
+    .bio { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
+    .bio header { display: flex; align-items: center; gap: 14px; }
+    .avatar { width: 64px; height: 64px; border-radius: 50%; border: 1px solid var(--line); background: #0e1426 url('images/peter-bocharov.jpg') center/cover no-repeat; }
+    .bio a { color: var(--accent); font-weight: 600; }
+    .headshot { border-radius: var(--radius); border: 1px solid var(--line); background: #0e1426 url('images/team-placeholder.jpg') center/cover no-repeat; min-height: 320px; }
+
+    /* Contact */
+    .contact { display: grid; grid-template-columns: 1.1fr .9fr; gap: 24px; }
+    @media (max-width: 900px) { .contact { grid-template-columns: 1fr; } }
+    form { display: grid; gap: 14px; }
+    input, textarea, select { width: 100%; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line); background: #0e1426; color: var(--fg); }
+    input::placeholder, textarea::placeholder { color: #7e8bb0; }
+    textarea { min-height: 140px; resize: vertical; }
+
+    .address-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; }
+    .address-card h4 { margin: 4px 0 6px; }
+    .small { color: var(--muted); font-size: .92rem; }
+
+    /* Footer */
+    footer { border-top: 1px solid var(--line); padding: 28px 0; color: var(--muted); font-size: .95rem; }
+    .foot-grid { display: grid; gap: 16px; grid-template-columns: 1fr auto; align-items: center; }
+    @media (max-width: 720px) { .foot-grid { grid-template-columns: 1fr; } }
+
+    /* Utilities */
+    .row { display: flex; gap: 10px; flex-wrap: wrap; }
+    .mt-8 { margin-top: 8px; }
+    .mt-12 { margin-top: 12px; }
+    .mt-16 { margin-top: 16px; }
+    .mt-24 { margin-top: 24px; }
+    .muted { color: var(--muted); }
+    .center { text-align: center; }
+    .divider { height: 1px; background: var(--line); margin: 24px 0; }
+
+    /* Cookie bar */
+    .cookie { position: fixed; inset-inline: 16px; bottom: 16px; background: #0e1426; border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; display: none; gap: 12px; align-items: center; z-index: 99999; box-shadow: var(--shadow); }
+    .cookie.show { display: flex; }
+  </style>
+</head>
+<body>
+  <!-- ===================== NAV ===================== -->
+  <header class="nav" role="navigation" aria-label="Main Navigation">
+    <div class="container nav-inner">
+      <a class="brand" href="#top" aria-label="Safe Haven Fund home">
+        <img src="images/logo.png" alt="SHF logo" />
+        <span class="name">SAFE HAVEN <span class="muted">hedge fund</span></span>
+      </a>
+      <nav class="nav-links" aria-label="Sections">
+        <a href="#what">What we do</a>
+        <a href="#about">About us</a>
+        <a href="#trust">Why trust us</a>
+        <a href="#contact">Contact</a>
+        <a href="#contact" class="btn" aria-label="Request information">Request</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===================== HERO ===================== -->
+  <section id="top" class="hero" aria-label="Hero">
+    <div class="hero-media" aria-hidden="true">
+      <!-- Replace video src with a silent abstract markets loop -->
+      <video autoplay muted loop playsinline poster="images/hero-bg.jpg">
+        <source src="media/hero-bg.webm" type="video/webm" />
+        <source src="media/hero-bg.mp4" type="video/mp4" />
+      </video>
+    </div>
+    <div class="container hero-inner">
+      <div>
+        <div class="kicker">Algorithmic Trading. Human‑Defined Trust.</div>
+        <h1>Quant strategies powered by smart data, delivering consistent risk‑adjusted returns.</h1>
+        <p class="sub">Non‑custodial execution via Separately Managed Accounts (SMA). Licensed prime broker connectivity. Robust risk management with drawdown controls and institutional‑grade infrastructure.</p>
+        <div class="hero-ctas">
+          <a href="#contact" class="btn" aria-label="Request pitch deck">Request deck</a>
+          <a href="#what" class="btn ghost" aria-label="Explore our approach">How we operate</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== PARTNERS ===================== -->
+  <div class="partners" aria-label="Working with">
+    <div class="container">
+      <div class="row muted" style="justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <strong>Working with</strong>
+        <span class="small">(connectivity & prime brokerage)</span>
+      </div>
+      <div class="partners-inner" role="list">
+        <div class="partner" role="listitem" aria-label="Binance">
+          <img src="logos/binance.svg" alt="Binance" />
+        </div>
+        <div class="partner" role="listitem" aria-label="OKX">
+          <img src="logos/okx.svg" alt="OKX" />
+        </div>
+        <div class="partner" role="listitem" aria-label="FalconX">
+          <img src="logos/falconx.svg" alt="FalconX" />
+        </div>
+        <div class="partner" role="listitem" aria-label="Hidden Road">
+          <img src="logos/hiddenroad.webp" alt="Hidden Road" />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== WHAT WE DO ===================== -->
+  <section id="what" aria-labelledby="what-title">
+    <div class="container">
+      <h2 id="what-title" class="section-title">What we do</h2>
+      <p class="section-sub lead">We develop automated strategies and provide yield‑generation services to portfolio managers, family offices, and founder‑led businesses. Our proprietary infrastructure executes across diverse market conditions with precision.</p>
+
+      <div class="grid features mt-16">
+        <article class="card">
+          <h3>Execution Brilliance</h3>
+          <p>Smart order routing and slicing into thousands of fragments to minimize market impact and slippage across venues.</p>
+          <div class="meta"><span class="chip">Multi‑venue</span><span class="chip">VWAP/TWAP</span><span class="chip">Latency‑aware</span></div>
+        </article>
+        <article class="card">
+          <h3>Quantitative Strategy</h3>
+          <p>Factor‑based alpha generation combining momentum, microstructure, and regime signals with robust validation.</p>
+          <div class="meta"><span class="chip">Factor blend</span><span class="chip">Regime shifts</span><span class="chip">Robust CV</span></div>
+        </article>
+        <article class="card">
+          <h3>Risk Management</h3>
+          <p>Portfolio‑level risk controls with dynamic exposure caps, drawdown brakes, and fail‑safe circuit logic.</p>
+          <div class="meta"><span class="chip">DD controls</span><span class="chip">VaR bands</span><span class="chip">Kill‑switch</span></div>
+        </article>
+        <article class="card">
+          <h3>Asset‑Based ROI</h3>
+          <p>Performance‑aligned economics: fees are primarily performance‑based; SMA structure preserves client custody.</p>
+          <div class="meta"><span class="chip">SMA</span><span class="chip">Performance alignment</span></div>
+        </article>
+      </div>
+
+      <div class="row mt-16" aria-label="Proof points">
+        <span class="chip" title="Operational history">5+ years track record</span>
+        <span class="chip" title="References available upon request">Verified reference</span>
+        <span class="chip" title="B2B engagements">Trusted by institutional clients</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== SPECIFICS / PIPELINE ===================== -->
+  <section aria-labelledby="specifics-title">
+    <div class="container">
+      <h2 id="specifics-title" class="section-title">What is specific about our stack</h2>
+      <p class="section-sub">A full loop from raw data to live oversight, built for speed, resilience, and clarity.</p>
+
+      <div class="pipeline mt-12">
+        <div class="steps">
+          <div class="step">
+            <div class="n" aria-hidden="true">1</div>
+            <h4>Data Ingestion</h4>
+            <p>Raw, high‑frequency feeds, order book snapshots, and curated alt‑data with venue normalization.</p>
+          </div>
+          <div class="step">
+            <div class="n" aria-hidden="true">2</div>
+            <h4>Signal Processing</h4>
+            <p>Feature pipelines with ML tuning; GAN/cGAN‑based augmentation where appropriate; regime detection.</p>
+          </div>
+          <div class="step">
+            <div class="n" aria-hidden="true">3</div>
+            <h4>Live Trading</h4>
+            <p>Algorithmic execution across venues; adaptive liquidity seeking with inventory/risk constraints.</p>
+          </div>
+          <div class="step">
+            <div class="n" aria-hidden="true">4</div>
+            <h4>Ongoing Oversight</h4>
+            <p>24/7 risk and performance monitoring; alerting and auto‑de‑risking under predefined guardrails.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid pillars mt-24">
+        <div class="pillar">
+          <h3>Non‑custodial via SMA</h3>
+          <p class="muted">Clients retain asset custody while granting trade‑only access within mandate.</p>
+          <ul>
+            <li>Segregated accounts</li>
+            <li>Custom risk limits per SMA</li>
+            <li>Full transparency of activity</li>
+          </ul>
+        </div>
+        <div class="pillar">
+          <h3>Licensed Prime Brokerage</h3>
+          <p class="muted">Connectivity through established prime brokers and top‑tier exchanges/OTC desks.</p>
+          <ul>
+            <li>Optimized collateral & margin</li>
+            <li>Institutional connectivity</li>
+            <li>Post‑trade reconciliation</li>
+          </ul>
+        </div>
+        <div class="pillar" id="trust">
+          <h3>Three Trust Pillars</h3>
+          <p class="muted">Transparent reporting, secure infrastructure, seasoned quant team.</p>
+          <ul>
+            <li>Transparent: mandate‑aligned reporting</li>
+            <li>Secure: hardened infra & key mgmt</li>
+            <li>Seasoned: HFT, research, PM ops</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== ABOUT ===================== -->
+  <section id="about" aria-labelledby="about-title">
+    <div class="container">
+      <h2 id="about-title" class="section-title">About us</h2>
+      <div class="grid about mt-12">
+        <div>
+          <article class="bio">
+            <header>
+              <div class="avatar" aria-hidden="true"></div>
+              <div>
+                <strong>Peter Bocharov</strong>
+                <div class="muted">Founder & Architect of HFT Systems</div>
+              </div>
+            </header>
+            <p class="mt-12">Founder and architect of high‑frequency trading systems with ~20 years of experience. Built automated arbitrage platforms (“black boxes”) and proprietary strategies powering them. Specializes in quantitative research and maintains relationships with industry experts to exchange ideas and adapt to market conditions. Combines strategist, researcher, and practitioner skill‑sets to build institutional‑grade technologies.</p>
+            <p class="mt-8">LinkedIn: <a href="https://es.linkedin.com/in/peter-bocharov-63376089" target="_blank" rel="noopener">peter‑bocharov</a></p>
+          </article>
+          <div class="row mt-16">
+            <span class="chip">HFT</span>
+            <span class="chip">Arbitrage</span>
+            <span class="chip">Market microstructure</span>
+            <span class="chip">Portfolio management</span>
+          </div>
+        </div>
+        <aside class="headshot" aria-label="Team photo placeholder"></aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== CONTACT ===================== -->
+  <section id="contact" aria-labelledby="contact-title">
+    <div class="container">
+      <h2 id="contact-title" class="section-title">Reach us out</h2>
+      <p class="section-sub">Tell us about your mandate. We will follow up with materials and next steps.</p>
+
+      <div class="contact mt-12">
+        <form action="#" method="POST" autocomplete="on">
+          <!-- TODO: Replace action with Formspree / backend endpoint -->
+          <input type="text" name="name" placeholder="Full name" required aria-label="Full name" />
+          <input type="email" name="email" placeholder="Work email" required aria-label="Work email" />
+          <div class="row">
+            <input type="text" name="org" placeholder="Organization" aria-label="Organization" style="flex:1 1 240px;" />
+            <select name="interest" aria-label="Interest" style="flex:1 1 220px;">
+              <option value="request-deck">Request pitch deck</option>
+              <option value="sma">SMA mandate</option>
+              <option value="partnership">Partnership / PB</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+          <textarea name="message" placeholder="Briefly describe your objectives and constraints" aria-label="Message"></textarea>
+          <div class="row" style="align-items:center; justify-content:space-between;">
+            <label class="small"><input type="checkbox" required /> I confirm I am a professional/qualified investor.</label>
+            <button type="submit" class="btn">Request</button>
+          </div>
+          <div class="small muted mt-8">By submitting this form you agree to be contacted regarding SHF products and services. We do not sell or share your data.</div>
+        </form>
+
+        <aside class="address-card">
+          <h4>Contacts & Addresses</h4>
+          <div class="small">
+            <strong>Barcelona, Spain</strong><br />
+            (Peter) — address placeholder<br />
+            <a href="https://es.linkedin.com/in/peter-bocharov-63376089" target="_blank" rel="noopener">LinkedIn</a>
+          </div>
+          <div class="divider" role="separator"></div>
+          <div class="small">
+            <strong>Offshore Entity</strong><br />
+            Registered office — address placeholder
+          </div>
+          <div class="divider" role="separator"></div>
+          <div class="small">
+            <strong>Email</strong><br />
+            ir@example.com
+          </div>
+        </aside>
+      </div>
+
+      <p class="small muted mt-16">Important: The information on this website is intended solely for professional/qualified investors. Nothing herein constitutes an offer to sell or a solicitation of an offer to buy any securities or financial instruments. Past performance is not indicative of future results. Strategies involve risk, including the possible loss of principal.</p>
+    </div>
+  </section>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer>
+    <div class="container foot-grid">
+      <div>
+        © <span id="y"></span> Safe Haven Fund • All rights reserved
+      </div>
+      <div class="row" style="justify-content:flex-end; gap:12px;">
+        <a href="#" class="muted">Privacy</a>
+        <a href="#" class="muted">Terms</a>
+        <a href="#" class="muted">Cookies</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Cookie notice (minimal) -->
+  <div id="cookie" class="cookie" role="dialog" aria-live="polite" aria-label="Cookie notice">
+    <div class="small">We use essential cookies for site functionality and security. <a href="#">Learn more</a>.</div>
+    <button class="btn ghost" id="cookie-ok" aria-label="Accept cookies">OK</button>
+  </div>
+
+  <!-- ===================== JS ===================== -->
+  <script>
+    // Sticky nav shadow
+    const nav = document.querySelector('.nav');
+    const onScroll = () => {
+      if (window.scrollY > 8) nav.classList.add('scrolled'); else nav.classList.remove('scrolled');
+    };
+    document.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    // Year in footer
+    document.getElementById('y').textContent = new Date().getFullYear();
+
+    // Smooth anchor scroll
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        const id = a.getAttribute('href');
+        if (id.length > 1) {
+          const el = document.querySelector(id);
+          if (el) {
+            e.preventDefault();
+            el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        }
+      });
+    });
+
+    // Cookie bar
+    const cookie = document.getElementById('cookie');
+    const cookieOk = document.getElementById('cookie-ok');
+    const COOKIE_KEY = 'shf_cookie_ok_v1';
+    try {
+      if (!localStorage.getItem(COOKIE_KEY)) cookie.classList.add('show');
+      cookieOk.addEventListener('click', () => { localStorage.setItem(COOKIE_KEY, '1'); cookie.classList.remove('show'); });
+    } catch (e) {}
+  </script>
+</body>
+</html>
