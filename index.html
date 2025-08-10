@@ -205,6 +205,47 @@
     /* Cookie bar */
     .cookie { position: fixed; inset-inline: 16px; bottom: 16px; background: #0e1426; border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; display: none; gap: 12px; align-items: center; z-index: 99999; box-shadow: var(--shadow); }
     .cookie.show { display: flex; }
+
+    /* --- Mobile fixes / menu --- */
+    .brand .name { white-space: nowrap; }          /* не даём названию ломаться на 3-4 строки */
+    @media (max-width: 900px) {
+    .brand .muted { display: none; }             /* прячем "hedge fund" на мобилке */
+    .nav-inner { height: 60px; }                 /* пониже шапка */
+    }
+
+    /* кнопка бургера */
+    .menu-toggle {
+    display: none;
+    border: 1px solid var(--line);
+    background: rgba(255,255,255,.06);
+    color: var(--fg);
+    border-radius: 10px;
+    padding: 8px;
+    }
+    .menu-toggle:focus { outline: 2px solid var(--accent); }
+
+    /* мобильная навигация */
+    .mobile-nav {
+    position: fixed; inset: 0; display: none; z-index: 9998;
+    background: rgba(11,15,26,.75); backdrop-filter: blur(8px);
+    }
+    .mobile-nav.open { display: block; }
+    .mobile-nav .panel {
+    position: absolute; top: 70px; right: 12px; left: 12px;
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: 14px; padding: 8px; box-shadow: var(--shadow);
+    }
+    .mobile-nav a { display: block; padding: 14px 12px; border-radius: 10px; }
+    .mobile-nav a:hover { background: rgba(255,255,255,.04); }
+
+    /* переключение режимов */
+    @media (max-width: 900px) {
+    .nav-links { display: none; }                /* прячем горизонтальное меню */
+    .menu-toggle { display: inline-flex; align-items: center; justify-content: center; }
+    }
+
+    /* hero: корректная высота на iOS (адресная строка) */
+    .hero-inner { min-height: 72vh; min-height: 72svh; }  /* svh = safe viewport height */
   </style>
 </head>
 <body>
@@ -215,6 +256,16 @@
         <img src="images/logo.png" alt="SHF logo" />
         <span class="name">SAFE HAVEN <span class="muted">hedge fund</span></span>
       </a>
+
+      <!-- Кнопка бургера для мобилок -->
+      <button class="menu-toggle" id="menu-toggle"
+              aria-label="Open menu" aria-controls="mobile-nav" aria-expanded="false">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </button>
+
+      <!-- Десктоп-меню -->
       <nav class="nav-links" aria-label="Sections">
         <a href="#what">What we do</a>
         <a href="#about">About us</a>
@@ -224,6 +275,18 @@
       </nav>
     </div>
   </header>
+
+  <!-- Мобильное меню (оверлей) -->
+  <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile">
+    <div class="panel">
+      <a href="#what">What we do</a>
+      <a href="#about">About us</a>
+      <a href="#trust">Why trust us</a>
+      <a href="#contact">Contact</a>
+      <a href="#contact" class="btn" style="width:100%;justify-content:center;">Request</a>
+    </div>
+  </nav>
+
 
   <!-- ===================== HERO ===================== -->
   <section id="top" class="hero" aria-label="Hero">
@@ -507,6 +570,34 @@
       if (!localStorage.getItem(COOKIE_KEY)) cookie.classList.add('show');
       cookieOk.addEventListener('click', () => { localStorage.setItem(COOKIE_KEY, '1'); cookie.classList.remove('show'); });
     } catch (e) {}
+
+    // === Mobile menu ===
+    const menuBtn = document.getElementById('menu-toggle');
+    const mobileNav = document.getElementById('mobile-nav');
+
+    function closeMenu() {
+      mobileNav.classList.remove('open');
+      menuBtn?.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = '';
+    }
+    function openMenu() {
+      mobileNav.classList.add('open');
+      menuBtn?.setAttribute('aria-expanded', 'true');
+      document.body.style.overflow = 'hidden'; // блокируем прокрутку фона
+    }
+
+    menuBtn?.addEventListener('click', () => {
+      const isOpen = mobileNav.classList.contains('open');
+      isOpen ? closeMenu() : openMenu();
+    });
+
+    // Закрыть при клике по оверлею/ссылке и по Esc
+    mobileNav?.addEventListener('click', (e) => {
+      if (e.target === mobileNav || e.target.tagName === 'A') closeMenu();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeMenu();
+    });
   </script>
 </body>
 </html>
